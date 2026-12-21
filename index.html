@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One Point | Zeel Patel</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #141514;
+        --surface: #1b1d1b;
+        --hair: #363937;
+        --text: #f4f2eb;
+        --muted: #b4b9b4;
+        --accent: #ff9d61;
+        --cool: #94c5be;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        margin: auto;
+        width: min(1080px, 91%);
+        padding: 24px 0 56px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: var(--accent);
+      }
+      .row,
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .meta,
+      small,
+      header {
+        font:
+          500 12px/1.5 ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      .meta {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(60px, 9vw, 110px);
+        letter-spacing: -0.075em;
+        font-weight: 550;
+        line-height: 0.96;
+        margin: 16px 0 24px;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 550;
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+      }
+      p {
+        color: var(--muted);
+        margin-top: 16px;
+        max-width: 670px;
+      }
+      .hero {
+        padding: 64px 0 48px;
+        display: grid;
+        grid-template-columns: 1.12fr 1fr;
+        align-items: center;
+        gap: 40px;
+      }
+      .hero p {
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.45;
+      }
+      .hero svg {
+        width: 100%;
+        display: block;
+      }
+      .go {
+        display: inline-block;
+        background: var(--text);
+        padding: 12px 16px;
+        border-radius: 5px;
+        color: #161614;
+        text-decoration: none;
+        margin-top: 24px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .go:hover {
+        color: #161614;
+        background: var(--accent);
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        font:
+          12px/1.5 ui-monospace,
+          monospace;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 8px;
+      }
+      section {
+        padding: 40px 0;
+        border-top: 1px solid var(--hair);
+      }
+      button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 14px;
+        font:
+          500 14px -apple-system,
+          Arial,
+          sans-serif;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--text);
+        background: #3c403c;
+      }
+      button:hover {
+        color: var(--text);
+      }
+      .seg {
+        background: var(--surface);
+        border: 1px solid var(--hair);
+        border-radius: 7px;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        margin: 32px 0 24px;
+      }
+      .bar {
+        background: #292d2a;
+        height: 10px;
+        margin: 6px 0 18px;
+      }
+      .bar i {
+        height: 100%;
+        display: block;
+        background: #999d97;
+      }
+      .group:nth-of-type(3) i {
+        background: var(--cool);
+      }
+      .group:last-child i {
+        background: var(--accent);
+      }
+      .group:last-child b {
+        color: var(--accent);
+      }
+      .group {
+        font-size: 14px;
+      }
+      .group span {
+        color: var(--muted);
+      }
+      .set {
+        margin-bottom: 16px;
+      }
+      .set b {
+        color: var(--text);
+        font-size: 17px;
+      }
+      .fine {
+        font-size: 14px;
+        max-width: 840px;
+      }
+      strong {
+        color: var(--text);
+        font-weight: 550;
+      }
+      details {
+        margin-top: 24px;
+        border-top: 1px solid var(--hair);
+        padding-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        color: var(--muted);
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+        border-bottom: 1px solid var(--hair);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        font-weight: 500;
+        color: var(--text);
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin: 24px 0;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin: 32px 0;
+      }
+      .facts div {
+        border-left: 2px solid var(--hair);
+        padding-left: 16px;
+      }
+      .facts b {
+        display: block;
+        font-weight: 500;
+        font-size: 36px;
+        letter-spacing: -0.045em;
+      }
+      .facts small {
+        font-family: inherit;
+        font-size: 15px;
+      }
+      footer {
+        padding-top: 16px;
+        border-top: 1px solid var(--hair);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer p {
+        max-width: 920px;
+      }
+      @media (max-width: 740px) {
+        .hero,
+        .panel {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .hero {
+          padding: 40px 0;
+        }
+        .hero figure {
+          max-width: 420px;
+        }
+        .facts {
+          gap: 12px;
+        }
+        .facts div {
+          padding-left: 8px;
+        }
+        .facts b {
+          font-size: 26px;
+        }
+        .facts small {
+          font-size: 13px;
+        }
+        .head {
+          align-items: start;
+          flex-direction: column;
+        }
+        header {
+          font-size: 11px;
+          gap: 8px;
+        }
+        .set small {
+          font-size: 11px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span><i class="dot"></i>Zeel Patel</span
+        ><span>PHerc. 0139 &nbsp; / &nbsp; 21 Dec 2026</span>
+      </header>
+      <div class="hero">
+        <div>
+          <div class="meta">Vesuvius Challenge · Surface tracing</div>
+          <h1>One Point</h1>
+          <p>
+            Two papyrus traces cross twice in the same CT slice. Start with a
+            point on the visible band and follow the sheet through the crossing.
+          </p>
+          <a
+            class="go"
+            href="https://github.com/Kapersky1337/one-point#inspect-the-crossing"
+            >Reproduce the tracing ↗</a
+          >
+        </div>
+        <figure>
+          <svg
+            id="diagram"
+            viewBox="0 0 460 290"
+            role="img"
+            aria-label="Schematic wireframe of a curved papyrus sheet growing from an orange seed"
+          >
+            <g id="mesh"></g>
+            <circle cx="230" cy="145" r="13" fill="#ff9d61" opacity=".22" />
+            <circle
+              cx="230"
+              cy="145"
+              r="5"
+              fill="#ff9d61"
+              stroke="#161514"
+              stroke-width="2"
+            />
+          </svg>
+          <figcaption>Method schematic · one seed, coupled rows</figcaption>
+        </figure>
+      </div>
+      <section>
+        <div class="row head">
+          <h2>Does the patch hold together?</h2>
+          <div class="seg">
+            <button id="cell" aria-pressed="true">Complete cells</button
+            ><button id="point" aria-pressed="false">Points</button>
+          </div>
+        </div>
+        <p id="caption">
+          Each cell has to pass nine distance checks against a labeled surface.
+          Switch to individual points to see where the result changes.
+        </p>
+        <div class="panel" id="chart" aria-live="polite"></div>
+        <p class="fine">
+          The point test came first. Accuracy improved in the first set and fell
+          slightly in the second. I then tested whether whole cells stayed on
+          the labeled surface. Coupling adjacent columns improved that measure
+          in <strong>38 of 55</strong> usable cubes. Both tests use a two-voxel
+          tolerance and only the area where all three methods can be scored.
+          Four cubes in each set lacked a usable central seed.
+        </p>
+        <details>
+          <summary>Inspect the counts for each cube</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cube</th>
+                  <th>Plane</th>
+                  <th>Independent</th>
+                  <th>Coupled</th>
+                  <th>Scored</th>
+                </tr>
+              </thead>
+              <tbody id="counts"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section>
+        <h2>What survives a second scan?</h2>
+        <p>
+          At X 2853, traces w047 and w048 change order at Z 4645 to 4646 and
+          again at 4740 to 4741. The new patch follows a band of material past
+          both crossings. A second scan offers a separate check on where
+          material actually lies.
+        </p>
+        <div class="facts">
+          <div>
+            <b>73 / 89</b><small>sampled columns with a reversal</small>
+          </div>
+          <div><b>8,272</b><small>cells in the full trial patch</small></div>
+          <div><b>1,248</b><small>cells left for human review</small></div>
+        </div>
+        <p>
+          A dark void in the fiber view exposed a failure. I excluded that
+          region by hand and kept only cells passing the additional cross-scan
+          and separation checks. The surviving mesh has holes. Which winding it
+          belongs to remains open.
+        </p>
+        <div class="actions">
+          <a
+            href="https://github.com/Kapersky1337/one-point/blob/main/METHOD.md"
+            >Method and limitations</a
+          ><a
+            href="https://github.com/Kapersky1337/one-point#trace-another-patch"
+            >Trace your own patch</a
+          ><a href="https://github.com/Kapersky1337/one-point/blob/main/DATA.md"
+            >Data and credits</a
+          >
+        </div>
+      </section>
+      <footer>
+        <p>
+          Zeel Patel · Original software under MIT. PHerc. 0139 data from
+          Angelotti and colleagues. The Vesuvius Challenge benchmark includes
+          material from EduceLab-Scrolls. The code recreates the scan views
+          locally. This page contains aggregate measurements and a schematic.
+        </p>
+      </footer>
+      <script>
+        const rows = [
+          [
+            ["sample_00040", [484, 69, 75, 135], [1084, 210, 310, 388]],
+            ["sample_00067", [475, 311, 247, 341], [1138, 793, 733, 912]],
+            ["sample_00096", [547, 82, 221, 228], [1210, 265, 574, 557]],
+            ["sample_00123", [433, 158, 251, 278], [1008, 436, 721, 773]],
+            ["sample_00152", [164, 52, 56, 99], [408, 190, 216, 282]],
+            ["sample_00179", [157, 16, 86, 68], [387, 186, 301, 245]],
+            ["sample_00236", [450, 136, 232, 312], [1028, 449, 704, 788]],
+            ["sample_00266", [333, 71, 74, 127], [757, 316, 296, 371]],
+            ["sample_00295", [274, 43, 48, 46], [631, 217, 209, 203]],
+            ["sample_00354", [55, 22, 7, 0], [157, 84, 46, 0]],
+            ["sample_00382", [367, 11, 233, 281], [802, 112, 626, 680]],
+            ["sample_00409", [353, 88, 155, 178], [803, 265, 447, 470]],
+            ["sample_00439", [360, 138, 181, 202], [916, 427, 557, 578]],
+            ["sample_00466", [242, 19, 93, 30], [578, 86, 281, 129]],
+            ["sample_00494", [513, 85, 178, 257], [1166, 326, 586, 756]],
+            ["sample_00522", [430, 81, 56, 88], [956, 313, 249, 301]],
+            ["sample_00577", [768, 66, 55, 55], [1650, 271, 316, 276]],
+            ["sample_00605", [278, 52, 76, 82], [636, 187, 233, 245]],
+            ["sample_00633", [592, 174, 461, 487], [1363, 541, 1079, 1135]],
+            ["sample_00661", [340, 86, 37, 40], [740, 272, 144, 132]],
+            ["sample_00719", [768, 68, 166, 160], [1650, 326, 568, 493]],
+            ["sample_00746", [438, 92, 169, 165], [1002, 319, 509, 479]],
+            ["sample_00775", [768, 125, 45, 39], [1650, 322, 225, 232]],
+            ["sample_00802", [390, 22, 13, 23], [874, 234, 251, 274]],
+            ["sample_00831", [503, 111, 77, 122], [1124, 376, 343, 416]],
+            ["sample_00860", [768, 292, 183, 239], [1650, 849, 755, 741]],
+            ["sample_00889", [274, 101, 97, 133], [701, 316, 403, 452]],
+            ["sample_00916", [254, 82, 191, 212], [592, 242, 512, 526]],
+          ],
+          [
+            ["sample_00053", [768, 228, 288, 316], [1650, 612, 861, 885]],
+            ["sample_00081", [379, 120, 81, 84], [889, 343, 305, 289]],
+            ["sample_00109", [512, 212, 403, 441], [1139, 525, 986, 1030]],
+            ["sample_00138", [768, 75, 46, 104], [1650, 278, 253, 343]],
+            ["sample_00165", [387, 66, 67, 68], [858, 326, 340, 347]],
+            ["sample_00193", [768, 62, 237, 234], [1650, 666, 804, 681]],
+            ["sample_00220", [496, 120, 96, 103], [1119, 411, 367, 361]],
+            ["sample_00251", [26, 18, 3, 0], [124, 65, 39, 7]],
+            ["sample_00279", [63, 36, 61, 58], [207, 122, 195, 192]],
+            ["sample_00309", [353, 114, 43, 37], [825, 344, 178, 147]],
+            ["sample_00336", [318, 79, 136, 106], [758, 336, 487, 394]],
+            ["sample_00368", [521, 85, 255, 304], [1180, 261, 693, 756]],
+            ["sample_00395", [766, 103, 525, 549], [1647, 316, 1280, 1291]],
+            ["sample_00536", [453, 110, 185, 182], [1014, 396, 535, 490]],
+            ["sample_00563", [768, 141, 234, 306], [1650, 417, 775, 815]],
+            ["sample_00591", [386, 180, 285, 302], [926, 480, 784, 782]],
+            ["sample_00618", [768, 265, 146, 152], [1650, 707, 531, 509]],
+            ["sample_00647", [256, 62, 83, 87], [614, 238, 295, 276]],
+            ["sample_00674", [702, 247, 192, 105], [1526, 674, 621, 350]],
+            ["sample_00704", [199, 68, 66, 36], [529, 225, 236, 156]],
+            ["sample_00732", [737, 55, 100, 200], [1592, 270, 361, 526]],
+            ["sample_00760", [768, 71, 214, 226], [1650, 293, 608, 646]],
+            ["sample_00788", [768, 369, 357, 330], [1650, 886, 877, 800]],
+            ["sample_00816", [768, 125, 322, 366], [1650, 326, 892, 873]],
+            ["sample_00844", [342, 37, 33, 56], [773, 159, 200, 240]],
+            ["sample_00874", [432, 54, 54, 64], [992, 322, 388, 412]],
+            ["sample_00902", [225, 64, 109, 145], [518, 211, 336, 377]],
+          ],
+        ];
+        const el = (id) => document.getElementById(id);
+        const map = (a, b) => [
+          230 + a * 7.4 - b * 4.1,
+          145 +
+            a * 1.1 +
+            b * 4.1 -
+            25 * Math.sin(a / 5) * Math.cos(b / 11) -
+            9 * Math.sin((a + b) / 3),
+        ];
+        let wire = "";
+        for (let dir = 0; dir < 2; dir++)
+          for (let j = -16; j <= 16; j++) {
+            let path = "";
+            for (let i = -16; i <= 16; i += 0.5) {
+              const p = dir ? map(j, i) : map(i, j);
+              path +=
+                (i === -16 ? "M" : "L") +
+                p[0].toFixed(1) +
+                " " +
+                p[1].toFixed(1);
+            }
+            wire +=
+              '<path d="' +
+              path +
+              '" stroke="' +
+              (j === 0 ? "#ff9d61" : dir ? "#a7c8bb" : "#e0e4df") +
+              '" stroke-width="' +
+              (j === 0 ? 1.7 : 0.82) +
+              '" opacity="' +
+              (j === 0 ? 1 : dir ? 0.5 : 0.75) +
+              '" fill="none"/>';
+          }
+        el("mesh").innerHTML = wire;
+        function show(j) {
+          el("cell").setAttribute("aria-pressed", j === 1);
+          el("point").setAttribute("aria-pressed", j === 2);
+          el("caption").textContent =
+            j === 1
+              ? "Each cell has to pass nine distance checks against a labeled surface. Switch to individual points to see where the result changes."
+              : "Each vertex is scored on its own. The second set favors independent columns by less than one percentage point.";
+          el("chart").innerHTML = rows
+            .map((set, k) => {
+              const totals = [0, 1, 2, 3].map((i) =>
+                set.reduce((s, r) => s + r[j][i], 0),
+              );
+              return (
+                '<div><div class="row set"><b>Set ' +
+                (k + 1) +
+                "</b><small>" +
+                set.length +
+                " cubes · " +
+                totals[0].toLocaleString("en-US") +
+                " " +
+                (j === 1 ? "cells" : "points") +
+                "</small></div>" +
+                ["Local plane", "Independent columns", "Coupled rows"]
+                  .map((label, i) => {
+                    const n = totals[i + 1],
+                      pct = ((100 * n) / totals[0]).toFixed(2);
+                    return (
+                      '<div class="group"><div class="row"><span>' +
+                      label +
+                      "</span><b>" +
+                      pct +
+                      '%</b></div><div class="bar"><i style="width:' +
+                      pct +
+                      '%"></i></div></div>'
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              );
+            })
+            .join("");
+          el("counts").innerHTML = rows
+            .flat()
+            .map(
+              (r) =>
+                "<tr><td>" +
+                r[0] +
+                "</td>" +
+                [1, 2, 3, 0].map((i) => "<td>" + r[j][i] + "</td>").join("") +
+                "</tr>",
+            )
+            .join("");
+        }
+        el("cell").onclick = () => show(1);
+        el("point").onclick = () => show(2);
+        show(1);
+      </script>
+    </main>
+  </body>
+</html>
